@@ -3,107 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LLYS - Maquiagens e Cosméticos | R$ 10 e R$ 15</title>
+<title>LLYS MAKE E COSMÉTICOS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff0f5;color:#333}
-header{background:#ff5da2;color:white;text-align:center;padding:25px 15px}
-header h1{font-size:32px;letter-spacing:2px}
-header p{margin-top:5px}
-.topo{background:white;text-align:center;padding:12px;font-weight:bold;color:#d81b7a}
-.frete{background:#ffe0ec;text-align:center;padding:10px}
-h2{background:#ff5da2;color:white;padding:12px 15px;margin-top:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:white;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.card h3{font-size:14px;min-height:36px}
-.preco{font-size:20px;color:#d81b7a;font-weight:bold;margin:8px 0}
-.btn{display:block;background:#25D366;color:white;text-decoration:none;padding:10px;border-radius:20px;font-weight:bold;font-size:14px}
-footer{background:#333;color:white;text-align:center;padding:20px}
-footer a{display:inline-block;background:#25D366;color:white;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px}
+body{background:#ffeef5;padding-bottom:90px}
+.app{max-width:430px;margin:0 auto;background:#fff5f8;min-height:100vh;padding-bottom:20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#fff5f8;position:sticky;top:0;z-index:10}
+header .left{display:flex;gap:10px;align-items:center}
+.menu{font-size:22px;cursor:pointer}
+header h1{font-size:16px;line-height:1.1}
+header h1 span{font-size:11px;color:#888;font-weight:400}
+.icons{display:flex;gap:14px;font-size:22px;position:relative}
+.badge{position:absolute;top:-6px;right:-6px;background:#ff5a8a;color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero{margin:6px 16px;background:linear-gradient(135deg,#ffd6e7,#fff0f5);border-radius:20px;padding:18px;display:flex;gap:10px;overflow:hidden}
+.hero-text{flex:1}
+.hero-text small{background:#fff;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:bold;color:#d6336c}
+.hero-text h2{font-size:24px;margin:10px 0 6px;line-height:1.1}
+.hero-text p{font-size:12px;color:#666}
+.hero-text b{color:#d6336c}
+.btn{background:#ff8fab;color:#fff;border:none;padding:8px 14px;border-radius:20px;margin-top:10px;font-weight:bold;cursor:pointer}
+.hero-img{width:110px;height:110px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:40px;text-align:center;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.search{margin:14px 16px;display:flex;gap:8px}
+.search input{flex:1;padding:12px;border:none;border-radius:20px;background:#fff;outline:none}
+.search button{width:42px;border:none;border-radius:50%;background:#fff;font-size:18px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:0 16px}
+.cat{text-align:center;min-width:60px;cursor:pointer}
+.cat div{width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto}
+.cat.active div{background:#ff8fab}
+.cat p{font-size:11px;margin-top:4px}
+.section{padding:16px;display:flex;justify-content:space-between;align-items:center}
+.section h3{font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.card{background:#fff;border-radius:16px;padding:10px;cursor:pointer}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.card h4{font-size:13px;margin:6px 0 2px}
+.card p{font-size:11px;color:#888}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price b{color:#d6336c}
+.add{width:26px;height:26px;border-radius:50%;background:#ff8fab;color:#fff;border:none;font-size:18px;cursor:pointer}
+.offer{margin:16px;background:#ffd6e7;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.offer h3{font-size:18px}
+.offer span{font-size:28px;font-weight:bold;color:#d6336c}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}
+.bottom div{text-align:center;font-size:11px;cursor:pointer}
+.bottom div.active{color:#ff5a8a;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.modal-box img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+.close{float:right;font-size:22px;cursor:pointer}
+input.field{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:12px}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:40}
 </style>
 </head>
 <body>
-
+<div class="app">
 <header>
-<h1>LLYS ✨</h1>
-<p>Maquiagens e Cosméticos</p>
-<p>TUDO R$ 10 e R$ 15 💄</p>
+<div class="left"><div class="menu">☰</div><div><h1>LLYS MAKE E<br>COSMÉTICOS</h1><span>Premium beauty, just for you</span></div></div>
+<div class="icons"><span onclick="showToast('Você tem 2 novidades! 🎉')">🔔<span class="badge">2</span></span><span onclick="openCart()">🛍️<span class="badge" id="cartCount">0</span></span></div>
 </header>
 
-<div class="topo">Entrega em toda Teresina | Pix, Cartão e Dinheiro</div>
-<div class="frete">🚚 Frete a combinar - chama no WhatsApp!</div>
-
-<h2>💋 LÁBIOS - Os que mais vendem!</h2>
-<div class="grid">
-<div class="card"><h3>Lip Gloss Chocolate</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Lip Gloss Chocolate - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Lip Gloss Mágico</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Lip Gloss Mágico - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Lip Balm Morango</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Lip Balm Morango - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Gloss Volume</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Gloss Volume - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Lip Gloss Volume</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Lip Gloss Volume - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Batom Líquido</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Batom Líquido - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Batom em Bastão</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Batom em Bastão - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Batom Líquido Multifuncional</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Batom Multifuncional - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Gloss Picolé</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Gloss Picolé - R$ 15">Quero esse</a></div>
+<div class="hero">
+<div class="hero-text"><small>NOVIDADES</small><h2>TUDO<br><b>R$10 ou R$15</b></h2><p>Coloque aqui sua logo e foto da sua loja! Explore nossa coleção de maquiagem.</p><button class="btn" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Comprar Agora →</button></div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400" alt="Loja LLYS"></div>
 </div>
 
-<h2>💖 ROSTO</h2>
-<div class="grid">
-<div class="card"><h3>Pó Facial Finalizador</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Pó Finalizador - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Pó Facial Banana</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Pó Banana - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Blush Compacto</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Blush - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Contorno Cremoso</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Contorno Cremoso - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Contorno Líquido</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Contorno Líquido - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Pó Solto</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Pó Solto - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Base Líquida Alta Cobertura</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Base Alta Cobertura - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Base Líquida Leve</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Base Leve - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Corretivo com Pincel</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Corretivo - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Paleta Multifuncional</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Paleta Multifuncional - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Paleta Sombras e Blush</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Paleta Sombras e Blush - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Bruma Dapop</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Bruma - R$ 15">Quero esse</a></div>
+<div class="search"><input id="searchInput" placeholder="🔍 Pesquisar produtos..." oninput="filter()"><button>⋎</button></div>
+
+<div class="cats" id="cats"></div>
+
+<div class="section"><h3>Mais Vendidos</h3><span>Ver tudo →</span></div>
+<div class="grid" id="grid"></div>
+
+<div class="offer"><div><small>Oferta Especial</small><h3>Até 30% OFF</h3><p>Em produtos selecionados</p><button class="btn">Aproveitar →</button></div><span>30%<br>OFF</span></div>
+
+<div class="section"><h3>Nossos Produtos</h3></div>
+<div class="grid" id="grid2"></div>
 </div>
 
-<h2>👀 OLHOS E PINCÉIS</h2>
-<div class="grid">
-<div class="card"><h3>Delineador Líquido Preto</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Delineador Líquido - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Delineador Caneta</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Delineador Caneta - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Kit Pincéis Coloridos</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Kit Pincéis Coloridos - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Kit Mini Pincéis Roxos</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Kit Mini Pincéis - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Gel Incolor Sobrancelha</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Gel Incolor - R$ 15">Quero esse</a></div>
-</div>
+<nav class="bottom">
+<div class="active">🏠<br>Início</div><div onclick="showToast('Categorias em breve!')">⊞<br>Categorias</div><div onclick="showToast('Seus favoritos aparecem aqui ❤️')">♡<br>Favoritos</div><div onclick="openCart()">🛍️<br>Pedidos</div><div onclick="openLogin()">👤<br>Perfil</div>
+</nav>
 
-<h2>✨ SKINCARE</h2>
-<div class="grid">
-<div class="card"><h3>Água Micelar 10 em 1</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Água Micelar 10 em 1 - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Água Micelar Limpa e Demaquila</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Água Micelar - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Água Micelar 290ml</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Água Micelar 290ml - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Água Micelar Colágeno</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Água Micelar Colágeno - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Tônico de Limpeza 290ml</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Tônico de Limpeza - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Faixa p/ Cabelo</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Faixa p/ Cabelo - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Tônico Facial Centella</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Tônico Facial - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Gel de Limpeza</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Gel de Limpeza - R$ 15">Quero esse</a></div>
-</div>
+<div class="modal" id="productModal"><div class="modal-box"><span class="close" onclick="closeModal('productModal')">✕</span><img id="mImg"><h2 id="mName" style="margin:10px 0 4px"></h2><p id="mDesc" style="color:#666;font-size:13px"></p><div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0"><b id="mPrice" style="font-size:22px;color:#d6336c"></b><span>⭐ 4.9 (128 avaliações)</span></div><button class="btn" style="width:100%;padding:14px" onclick="addToCartFromModal()">Adicionar ao Carrinho 🛍️</button></div></div>
 
-<h2>🧴 CORPO / ÍNTIMO / ACESSÓRIOS</h2>
-<div class="grid">
-<div class="card"><h3>Sabonete Íntimo Melinda</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Sabonete Íntimo - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Touca de Cetim Preta</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Touca de Cetim - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Faixa p/ Cabelo Rosa</h3><div class="preco">R$ 10</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero a Faixa Rosa - R$ 10">Quero esse</a></div>
-<div class="card"><h3>Esfoliante Branco</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Esfoliante - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Hidratante Cheiro Doce</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Hidratante Cheiro Doce - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Esfoliante Hidratante</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Esfoliante Hidratante - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Esfoliante Tutti-Frutti</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Esfoliante Tutti-Frutti - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Hidratante Aveludado</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Hidratante Aveludado - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Hidratante Pele Macia</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Hidratante Pele Macia - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Hidratante Pele Nutrida</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Hidratante Pele Nutrida - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Sabonete de Banho</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Sabonete de Banho - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Kit Manicure</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero o Kit Manicure - R$ 15">Quero esse</a></div>
-<div class="card"><h3>Unhas Postiças</h3><div class="preco">R$ 15</div><a class="btn" href="https://wa.me/5586999934114?text=Oi! Quero as Unhas Postiças - R$ 15">Quero esse</a></div>
-</div>
+<div class="modal" id="cartModal"><div class="modal-box"><span class="close" onclick="closeModal('cartModal')">✕</span><h2>Seu Carrinho 🛍️</h2><div id="cartItems" style="margin:14px 0"></div><h3 id="cartTotal">Total: R$0</h3><button class="btn" style="width:100%;padding:14px;margin-top:10px" onclick="checkout()">Finalizar pelo WhatsApp 💬</button></div></div>
 
-<footer>
-<p>LLYS - @llys.the</p>
-<p>Entrega em toda Teresina | Frete a combinar</p>
-<a href="https://wa.me/5586999934114?text=Oi! Quero fazer um pedido na LLYS">PEDIR NO WHATSAPP</a>
-</footer>
+<div class="modal" id="loginModal"><div class="modal-box"><span class="close" onclick="closeModal('loginModal')">✕</span><h2>Faça seu Login 💖</h2><p style="color:#666;font-size:13px">Crie seu perfil para acompanhar seus pedidos!</p><input class="field" placeholder="Seu nome"><input class="field" placeholder="Seu WhatsApp"><input class="field" placeholder="Seu e-mail"><button class="btn" style="width:100%;padding:14px" onclick="showToast('Bem-vinda à LLYS! 💖');closeModal('loginModal')">Entrar</button></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+{id:1,name:"Batom Matte Vermelho",cat:"Lábios",price:15,desc:"Batom matte de longa duração, não transfere.",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400"},
+{id:2,name:"Gloss Labial Rosa",cat:"Lábios",price:10,desc:"Gloss com brilho lindo e cheirinho de morango.",img:"https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=400"},
+{id:3,name:"Base Líquida",cat:"Pele",price:15,desc:"Base com cobertura média e acabamento natural.",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400"},
+{id:4,name:"Paleta de Sombras",cat:"Olhos",price:15,desc:"12 cores lindas para o dia e para a noite.",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400"},
+{id:5,name:"Rímel Volume",cat:"Olhos",price:10,desc:"Cílios volumosos e alongados.",img:"https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=400"},
+{id:6,name:"Blush Rosé",cat:"Pele",price:10,desc:"Blush compacto para um ar saudável.",img:"https://images.unsplash.com/photo-1585232561287-d7f2e1a5e1a9?w=400"},
+];
+const cats=[{n:"Todos",e:"✨"},{n:"Lábios",e:"💄"},{n:"Pele",e:"🧴"},{n:"Olhos",e:"👁️"},{n:"Ofertas",e:"🏷️"}];
+let activeCat="Todos", cart=[], current=null;
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${c.n===activeCat?'active':''}" onclick="setCat('${c.n}')"><div>${c.e}</div><p>${c.n}</p></div>`).join('')}
+function card(p){return `<div class="card" onclick="openProduct(${p.id})"><img src="${p.img}"><h4>${p.name}</h4><p>${p.cat} • ⭐ 4.9</p><div class="price"><b>R$${p.price},00</b><button class="add" onclick="event.stopPropagation();addCart(${p.id})">+</button></div></div>`}
+function render(){let list=products.filter(p=>(activeCat==="Todos"||p.cat===activeCat||(activeCat==="Ofertas"&&p.price===10)));let q=document.getElementById('searchInput').value.toLowerCase();if(q) list=list.filter(p=>p.name.toLowerCase().includes(q));document.getElementById('grid').innerHTML=list.map(card).join('');document.getElementById('grid2').innerHTML=products.slice(0,4).map(card).join('');renderCats()}
+function setCat(c){activeCat=c;render()}
+function filter(){render()}
+function openProduct(id){current=products.find(p=>p.id===id);document.getElementById('mImg').src=current.img;document.getElementById('mName').innerText=current.name;document.getElementById('mDesc').innerText=current.desc;document.getElementById('mPrice').innerText="R$"+current.price+",00";document.getElementById('productModal').classList.add('open')}
+function addCart(id){let p=products.find(x=>x.id===id);cart.push(p);updateCart();showToast(p.name+" adicionado! 💖")}
+function addToCartFromModal(){addCart(current.id);closeModal('productModal');openCart()}
+function updateCart(){document.getElementById('cartCount').innerText=cart.length;let total=cart.reduce((s,p)=>s+p.price,0);document.getElementById('cartTotal').innerText="Total: R$"+total+",00";document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>${p.name}</span><b>R$${p.price},00</b></div>`).join(''):"<p>Seu carrinho está vazio. Adicione produtos!</p>"}
+function openCart(){updateCart();document.getElementById('cartModal').classList.add('open')}
+function openLogin(){document.getElementById('loginModal').classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function checkout(){if(!cart.length){showToast('Adicione um produto primeiro!');return}let msg="Oi LLYS! Quero pedir: "+cart.map(p=>p.name+" R$"+p.price).join(", ");window.open("https://wa.me/5599999999999?text="+encodeURIComponent(msg));}
+function showToast(t){let e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+render();
+</script>
 </body>
-  </html>
+</html>
