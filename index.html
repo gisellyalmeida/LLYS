@@ -3,297 +3,185 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LLYS MAKE E COSMÉTICOS</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f8e7ed">
+<title>LLYS | Make e Cosméticos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Quicksand',Arial,sans-serif}
-body{background:#ffeef5;color:#333}
-.app{width:100%;max-width:1200px;margin:0 auto;background:#fff5f8;min-height:100vh;padding-bottom:100px}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#fff5f8;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:900;cursor:pointer}
-.logo small{display:block;font-size:10px;color:#888;font-weight:400;letter-spacing:2px}
-.icons{display:flex;gap:12px}
-.icon-btn{position:relative;width:42px;height:42px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid #eee}
-.icon-btn svg{width:20px;height:20px}
-.badge{position:absolute;top:-4px;right:-4px;background:#ff5a8a;color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.hero{margin:10px 20px;border-radius:24px;overflow:hidden;position:relative;height:430px;background:#ffd6e7;display:flex;align-items:flex-end}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#ffd6e7}
-.hero-text{position:relative;z-index:2;padding:16px;width:100%;background:linear-gradient(to top,rgba(0,0,0,0.25),transparent);text-align:center}
-.hero-text span{background:#fff;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;color:#d6336c;letter-spacing:2px;text-transform:uppercase}
-.hero-text h2{font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:clamp(22px,6vw,32px);margin:8px 0 2px;line-height:1.2;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
-.hero-text p{font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,0.5)}
-.btn{background:#ff8fab;color:#fff;border:none;padding:12px 20px;border-radius:30px;margin-top:12px;font-weight:700;cursor:pointer}
-.btn2{background:#fff;color:#d6336c;border:1px solid #ff8fab;padding:10px 16px;border-radius:20px;font-weight:700;cursor:pointer}
-.search{margin:16px 20px;display:flex;gap:10px}
-.search input{flex:1;padding:14px 18px;border:none;border-radius:30px;background:#fff;outline:none;font-size:15px}
-.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 20px}
-.cat{white-space:nowrap;padding:10px 18px;background:#fff;border-radius:30px;font-size:13px;cursor:pointer;border:1px solid #eee}
-.cat.active{background:#ff8fab;color:#fff}
-.section{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:center}
-.section h3{font-size:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 20px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;border-radius:18px;padding:12px;cursor:pointer;position:relative}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
-.card h4{font-size:14px;margin:8px 0 2px;font-weight:600}
-.card p{font-size:12px;color:#888}
-.new-badge{position:absolute;top:18px;left:18px;background:#ff5a8a;color:#fff;font-size:10px;padding:4px 8px;border-radius:20px;font-weight:700}
-.stock-low{color:#ff5a8a;font-size:11px;font-weight:700}
-.price{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.price b{color:#d6336c;font-size:16px}
-.add{width:30px;height:30px;border-radius:50%;background:#ff8fab;color:#fff;border:none;font-size:20px;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee;z-index:20}
-.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#888;display:flex;flex-direction:column;gap:2px;align-items:center}
-.bottom div.active{color:#ff5a8a;font-weight:700}
-.bottom svg{width:22px;height:22px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:600px;border-radius:24px 24px 0 0;padding:22px;max-height:92vh;overflow:auto}
-.modal-box img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
-.close{float:right;font-size:22px;cursor:pointer}
-.field{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:14px}
-textarea.field{min-height:70px}
-.file-btn{display:block;text-align:center;background:#ffeef5;border:2px dashed #ff8fab;padding:16px;border-radius:12px;margin:7px 0;cursor:pointer;font-weight:700;color:#d6336c}
-.preview{width:100%;max-height:160px;object-fit:cover;border-radius:12px;display:none;margin:6px 0}
-.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 18px;border-radius:30px;font-size:13px;display:none;z-index:60}
-.admin-item{display:flex;gap:10px;align-items:center;background:#f9f9f9;padding:10px;border-radius:12px;margin:8px 0}
-.admin-item img{width:50px;height:50px;object-fit:cover;border-radius:8px}
-.desc-box{background:#fff5f8;padding:14px;border-radius:12px;margin:12px 0}
-.desc-box h4{margin-bottom:6px;color:#d6336c}
-.desc-box p{font-size:14px;line-height:1.5;color:#444;white-space:pre-wrap}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
-.cart-item img{width:45px;height:45px;object-fit:cover;border-radius:8px}
-.remove-btn{background:#ffeef5;color:#d6336c;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;font-weight:700}
-.welcome{position:fixed;inset:0;background:#ffeef5;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.welcome-box{background:#fff;width:100%;max-width:400px;border-radius:24px;padding:28px;text-align:center}
-.welcome-box h2{font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:22px}
-.check{transform:scale(1.2);margin-right:6px}
-select.field{background:#fff}
-.tab-btn{padding:10px 14px;border-radius:20px;border:1px solid #eee;background:#fff;cursor:pointer;font-weight:700;font-size:13px}
-.tab-btn.active{background:#ff8fab;color:#fff;border-color:#ff8fab}
-.dash{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
-.dash div{background:#fff5f8;border-radius:14px;padding:12px;text-align:center}
-.dash b{font-size:20px;color:#d6336c;display:block}
-.dash span{font-size:11px;color:#666}
-.order-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}
-.stock-btn{width:28px;height:28px;border-radius:50%;border:1px solid #ff8fab;background:#fff;color:#d6336c;font-weight:700;cursor:pointer}
-.opt{border:2px solid #eee;border-radius:14px;padding:12px;margin:7px 0;cursor:pointer;display:flex;gap:10px;align-items:center}
-.opt.active{border-color:#ff8fab;background:#fff5f8}
-.opt b{font-size:14px}
-.opt span{font-size:12px;color:#666;display:block}
-.delivery-box{background:#fff5f8;padding:12px;border-radius:14px;margin:10px 0}
-.notif-card{background:#fff5f8;border:1px solid #ff8fab;border-radius:14px;padding:12px;margin:8px 0}
-.tip{background:#fff3cd;padding:10px;border-radius:10px;font-size:12px;color:#666;margin:8px 0}
+:root{--pink:#f6dce5;--pink2:#fbeef2;--rose:#c77f99;--deep:#9d5872;--ink:#43363c;--muted:#887a80;--white:#fff;--line:#f0e4e8;--shadow:0 12px 35px rgba(117,70,88,.08);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:#fffdfd;color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}.hidden{display:none!important}.wrap{width:min(1160px,92%);margin:auto}
+.topline{background:var(--pink2);text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.2px;color:var(--deep)}
+header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.head{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-family:"Playfair Display",serif;font-size:31px;letter-spacing:4px;color:var(--deep);line-height:1}.brand small{display:block;font:600 9px "DM Sans";letter-spacing:3px;text-align:center;margin-top:5px;color:var(--muted)}.head-actions{display:flex;gap:9px}.iconbtn{background:#fff;border:1px solid var(--line);border-radius:50px;padding:10px 13px;color:var(--ink)}.iconbtn:hover{background:var(--pink2)}.nav{display:flex;gap:26px;justify-content:center;padding:0 0 15px;font-size:12px;color:var(--muted)}.nav a:hover{color:var(--deep)}
+.hero{margin:24px auto 35px;background:linear-gradient(115deg,#f9e9ee,#fdf6f8 55%,#f4dce5);border-radius:24px;min-height:300px;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;position:relative}.hero-copy{padding:55px 7%;align-self:center}.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:var(--deep);font-weight:700}.hero h1{font:600 clamp(30px,4vw,49px) "Playfair Display",serif;line-height:1.12;margin:15px 0;color:#58434c}.hero p{color:#806e76;font-size:14px;max-width:390px;line-height:1.7}.primary{background:var(--deep);color:#fff;border-radius:30px;padding:13px 23px;font-size:12px;font-weight:700;letter-spacing:.4px}.primary:hover{background:#82465e}.secondary{background:#fff;color:var(--deep);border:1px solid var(--pink);border-radius:30px;padding:11px 18px;font-size:12px;font-weight:700}.hero-image{min-height:260px;background:linear-gradient(135deg,#f5dfe7,#fdf7f9);display:flex;align-items:center;justify-content:center;overflow:hidden}.hero-image img{width:100%;height:100%;max-height:340px;object-fit:cover}.hero-placeholder{font:italic 22px "Playfair Display";color:#bd8b9e}
+.section{margin:36px auto}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.section h2{font:600 27px "Playfair Display";margin:0;color:#57444c}.section-head p{font-size:12px;color:var(--muted);margin:6px 0 0}.category-row{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:white;padding:10px 16px;border-radius:30px;font-size:12px;color:#786970}.chip.active,.chip:hover{background:var(--pink2);border-color:var(--pink);color:var(--deep)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:.2s;position:relative}.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.product-photo{aspect-ratio:1/1;background:#faf5f7;display:grid;place-items:center;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.no-photo{font-size:12px;color:#b69aa5}.product-info{padding:13px}.product-cat{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--rose)}.product-name{font-size:13px;font-weight:600;margin:6px 0;min-height:34px}.product-desc{font-size:11px;color:var(--muted);min-height:28px}.price{font-size:16px;font-weight:700;color:var(--deep);margin:9px 0}.add{width:100%;background:var(--pink2);color:var(--deep);padding:10px;border-radius:10px;font-size:11px;font-weight:700}.add:hover{background:var(--pink)}.tag{position:absolute;top:10px;left:10px;background:#fff;padding:6px 9px;border-radius:20px;font-size:9px;color:var(--deep);z-index:1}
+.empty{padding:40px 15px;text-align:center;color:var(--muted);border:1px dashed var(--pink);border-radius:16px;font-size:13px;grid-column:1/-1}
+footer{margin-top:60px;background:#fbf1f4;padding:32px 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}.footbrand{font:600 24px "Playfair Display";letter-spacing:3px;color:var(--deep)}
+.overlay{position:fixed;inset:0;background:rgba(40,25,32,.38);z-index:40;display:flex;justify-content:flex-end}.drawer{width:min(440px,100%);height:100%;background:#fff;padding:24px;overflow:auto;box-shadow:-12px 0 40px #0001}.modal{width:min(540px,92vw);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:25px;margin:auto;box-shadow:var(--shadow)}.overlay.center{justify-content:center;align-items:center}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal h3{font:600 23px "Playfair Display";margin:0}.close{background:var(--pink2);color:var(--deep);border-radius:50%;width:34px;height:34px;font-size:19px}
+.field{margin:13px 0}.field label{display:block;font-size:11px;font-weight:700;color:#786970;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--rose)}.field textarea{min-height:80px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:11px;color:var(--muted);line-height:1.6}.cartline{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.cartline img{width:58px;height:58px;object-fit:cover;border-radius:10px;background:var(--pink2)}.cartline-info{flex:1}.cartline-info b{font-size:12px}.cartline-info small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:var(--pink2);color:var(--deep);width:25px;height:25px;border-radius:50%}.total{display:flex;justify-content:space-between;font-weight:700;margin:20px 0}.notice{padding:11px 13px;border-radius:10px;background:#f8eef2;color:var(--deep);font-size:12px;margin:12px 0}.admin-shell{min-height:100vh;background:#fcf8fa}.adminbar{background:#fff;border-bottom:1px solid var(--line);padding:17px 0}.adminbar .wrap{display:flex;justify-content:space-between;align-items:center}.admin-layout{display:grid;grid-template-columns:210px 1fr;gap:24px;padding:28px 0}.side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;height:max-content}.side button{display:block;width:100%;text-align:left;padding:12px;border-radius:10px;background:transparent;color:#76666d;font-size:12px}.side button.active,.side button:hover{background:var(--pink2);color:var(--deep)}.admin-main{min-width:0}.admin-title{font:600 28px "Playfair Display";margin:0 0 5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;color:var(--deep);margin-top:8px}.panel{margin:14px 0}.panel h3{font:600 20px "Playfair Display";margin:0 0 15px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.smallbtn{background:var(--pink2);color:var(--deep);border-radius:8px;padding:7px 10px;font-size:10px;font-weight:700;margin:2px}.danger{background:#fff0f0;color:#a34e58}.admin-product{display:flex;align-items:center;gap:10px}.admin-product img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:var(--pink2)}.hidden-input{display:none}
+@media(max-width:760px){.head{height:66px}.brand{font-size:26px}.nav{gap:17px;font-size:11px;overflow:auto;justify-content:flex-start}.hero{grid-template-columns:1fr;margin-top:15px}.hero-copy{padding:34px 7% 22px}.hero-image{min-height:180px;max-height:210px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-info{padding:10px}.product-name{font-size:12px}.section h2{font-size:23px}.admin-layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px}.side button{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.field-row{grid-template-columns:1fr}.head-actions .iconbtn{padding:9px 10px}.section{margin:28px auto}}
 </style>
 </head>
 <body>
-<div class="welcome" id="welcomeScreen"><div class="welcome-box"><div style="font-size:28px;font-weight:900">LLYS</div><p style="font-size:12px;letter-spacing:2px;color:#888">MAKE E COSMÉTICOS</p><h2 style="margin:16px 0 6px">Bem-vinda à LLYS! 💖</h2><p style="color:#666;font-size:14px">Pra entrar na loja, coloca seu nome e seu WhatsApp:</p><input class="field" id="custName" placeholder="Seu nome - ex: Maria"><input class="field" id="custPhone" placeholder="Seu WhatsApp - ex: 86999999999" inputmode="numeric"><button type="button" class="btn" style="width:100%;padding:15px" id="enterBtn">Entrar na Loja</button><p style="font-size:11px;color:#999;margin-top:10px">Seus dados ficam só pra gente te atender melhor!</p><p style="font-size:11px;color:#d6336c;margin-top:8px" id="enterError"></p></div></div>
-<div class="app">
-<header><div class="logo" id="logoClick">LLYS<small>MAKE E COSMÉTICOS</small></div><div class="icons"><div class="icon-btn" onclick="openNotifications()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="notifCount">0</span></div><div class="icon-btn" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="cartCount">0</span></div></div></header>
-<div class="hero"><img class="hero-bg" id="heroImage" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800"><div class="hero-text"><span>NOVIDADES</span><h2 id="welcomeName">TUDO R$10 OU R$15</h2><p>MAQUIAGEM + COSMÉTICOS PARA VOCÊ!</p></div></div>
-<div class="search"><input id="searchInput" placeholder="Pesquisar produtos..." oninput="render()"></div>
-<div class="cats" id="cats"></div>
-<div class="section"><h3>MAIS VENDIDOS</h3><span>Ver tudo</span></div><div class="grid" id="grid"></div>
-<div class="section"><h3>TODOS OS PRODUTOS</h3></div><div class="grid" id="grid2"></div>
+<div id="store">
+  <div class="topline">BELEZA, CUIDADO E AUTOESTIMA — SEJA BEM-VINDA À LLYS</div>
+  <header><div class="wrap head">
+    <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">LLYS<small>MAKE E COSMÉTICOS</small></a>
+    <div class="head-actions"><button class="iconbtn" onclick="openFavorites()">♡ <span id="favCount">0</span></button><button class="iconbtn" onclick="openCart()">Sacola (<span id="cartCount">0</span>)</button></div>
+  </div><nav class="nav wrap"><a href="#inicio">INÍCIO</a><a href="#categorias">CATEGORIAS</a><a href="#novidades">NOVIDADES</a><a href="#produtos">PRODUTOS</a><a href="#" onclick="openAdminLogin()">ÁREA DA LOJA</a></nav></header>
+  <main class="wrap">
+    <section class="hero" id="inicio"><div class="hero-copy"><div class="eyebrow">SELEÇÃO LLYS</div><h1>Seu momento de<br>beleza começa aqui.</h1><p>Descubra produtos escolhidos para realçar sua beleza e deixar sua rotina ainda mais especial.</p><button class="primary" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">EXPLORAR PRODUTOS</button></div><div class="hero-image" id="heroImage"><div class="hero-placeholder">beleza em cada detalhe</div></div></section>
+    <section class="section" id="categorias"><div class="section-head"><div><div class="eyebrow">ENCONTRE O QUE PROCURA</div><h2>Compre por categoria</h2></div></div><div class="category-row" id="categoryList"></div></section>
+    <section class="section" id="novidades"><div class="section-head"><div><div class="eyebrow">ACABOU DE CHEGAR</div><h2>Novidades</h2><p>Conheça os produtos mais recentes da LLYS.</p></div></div><div class="products" id="newProducts"></div></section>
+    <section class="section" id="produtos"><div class="section-head"><div><div class="eyebrow">NOSSA SELEÇÃO</div><h2>Todos os produtos</h2><p>Escolha seus favoritos.</p></div><select id="sortProducts" class="chip" onchange="renderProducts()" aria-label="Ordenar produtos"><option value="recent">Mais recentes</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div><div class="products" id="allProducts"></div></section>
+  </main>
+  <footer><div class="footbrand">LLYS</div><b>MAKE E COSMÉTICOS</b><p>Beleza, cuidado e autoestima em cada detalhe.</p><span id="footerWhatsapp"></span><p>© <span id="year"></span> LLYS. Todos os direitos reservados.</p></footer>
 </div>
-<nav class="bottom" id="bottomNav"><div class="active" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Início</div><div onclick="goCategories()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Categorias</div><div onclick="showToast('Seus favoritos aparecem aqui')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Favoritos</div><div onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Pedidos</div><div onclick="openLogin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</div></nav>
-<div class="modal" id="productModal"><div class="modal-box"><span class="close" onclick="closeModal('productModal')">X</span><img id="mImg"><h2 id="mName" style="margin:12px 0 4px"></h2><p id="mCat" style="color:#888;font-size:13px"></p><p id="mStock" style="font-size:13px;color:#666"></p><div class="desc-box"><h4>Descrição do Produto</h4><p id="mDesc"></p></div><div style="display:flex;justify-content:space-between;margin:14px 0"><b id="mPrice" style="font-size:24px;color:#d6336c"></b><span>4.9 | 128 avaliações</span></div><button class="btn" style="width:100%;padding:15px" onclick="addToCartFromModal()">Adicionar ao Carrinho</button></div></div>
-<div class="modal" id="notifModal"><div class="modal-box"><span class="close" onclick="closeModal('notifModal')">X</span><h2>🔔 Notificações</h2><p style="font-size:13px;color:#666" id="notifStatus"></p><div id="notifList" style="margin:12px 0"></div><button class="btn" style="width:100%" onclick="askNotificationPermission()">Ativar Notificações no Meu Celular</button><button class="btn2" style="width:100%;margin-top:8px" onclick="markNotificationsRead()">Marcar Todas Como Lidas</button></div></div>
-<div class="modal" id="cartModal"><div class="modal-box"><span class="close" onclick="closeModal('cartModal')">X</span><h2>Seu Carrinho</h2><div id="cartItems" style="margin:14px 0"></div><h3 id="cartTotal">Total: R$0</h3>
-<h3 style="margin-top:18px">O que você quer fazer?</h3><p style="font-size:12px;color:#666">Escolhe uma opção que a gente já te atende certinho!</p>
-<div class="opt active" id="opt-finalizar" onclick="selectSubject('finalizar')"><div style="font-size:22px">🛒</div><div><b>Quero finalizar meu pedido</b><span>Já sei o que quero, pode fechar!</span></div></div>
-<div class="opt" id="opt-duvida" onclick="selectSubject('duvida')"><div style="font-size:22px">❓</div><div><b>Tenho uma dúvida</b><span>Quero perguntar antes de comprar</span></div></div>
-<div class="opt" id="opt-entrega" onclick="selectSubject('entrega')"><div style="font-size:22px">🚚</div><div><b>Verificar entrega / taxa</b><span>Quero saber se entrega no meu bairro e quanto fica</span></div></div>
-<div class="opt" id="opt-conversar" onclick="selectSubject('conversar')"><div style="font-size:22px">💬</div><div><b>Só quero conversar antes</b><span>Não vou fechar agora, só quero falar com você</span></div></div>
-<div class="delivery-box"><h4>Como você quer receber?</h4><label style="display:flex;gap:8px;margin:8px 0"><input type="radio" name="deliveryType" value="Entrega" checked> 🚚 Entrega - levar na sua casa</label><label style="display:flex;gap:8px;margin:8px 0"><input type="radio" name="deliveryType" value="Retirada"> 📍 Retirada - vou buscar</label><input class="field" id="custNeighborhood" placeholder="Seu bairro - ex: Dirceu, Centro, Mocambinho"><textarea class="field" id="custMessage" placeholder="Escreva aqui sua dúvida ou observação... (opcional)"></textarea></div>
-<button class="btn2" style="width:100%;margin-top:10px" onclick="clearCart()">Limpar Carrinho</button><button class="btn" style="width:100%;padding:15px;margin-top:10px" id="checkoutBtn" onclick="checkout()">Finalizar pelo WhatsApp</button></div></div>
-<div class="modal" id="loginModal"><div class="modal-box"><span class="close" onclick="closeModal('loginModal')">X</span><h2>Meu Perfil</h2><p style="color:#666" id="profileInfo"></p><input class="field" id="profileName" placeholder="Seu nome"><input class="field" id="profilePhone" placeholder="Seu WhatsApp - só números"><button class="btn" style="width:100%;padding:15px" onclick="saveProfile()">Salvar Meu Perfil</button><button class="btn2" style="width:100%;margin-top:10px" onclick="logoutCustomer()">Sair / Trocar de Conta</button></div></div>
-<div class="modal" id="catModal"><div class="modal-box"><span class="close" onclick="closeModal('catModal')">X</span><h2>Escolha uma Categoria</h2><p style="color:#666;font-size:14px">Maquiagem ou Cosméticos?</p><div id="catList" style="margin-top:14px"></div></div></div>
-<div class="modal" id="adminModal"><div class="modal-box"><span class="close" onclick="closeModal('adminModal')">X</span><div id="adminLogin"><h2>Painel da Loja - ADM</h2><input class="field" id="adminEmail" type="email" placeholder="E-mail" autocomplete="off"><input class="field" id="adminPass" type="password" placeholder="Senha" autocomplete="off"><button class="btn" style="width:100%" onclick="checkAdmin()">Entrar</button></div><div id="adminPanel" style="display:none"><h2>Gerenciamento da Loja 💼</h2><p style="font-size:13px;color:#666">Painel da dona da loja - Pedidos, Vendas e Estoque</p><div id="phoneAlert" style="display:none;background:#fff3cd;padding:12px;border-radius:12px;margin:12px 0"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="tab-btn active" id="tabBtnDash" onclick="showAdminTab('dash')">📊 Painel</button><button class="tab-btn" id="tabBtnOrders" onclick="showAdminTab('orders')">🛒 Pedidos</button><button class="tab-btn" id="tabBtnStock" onclick="showAdminTab('stock')">📦 Estoque</button><button class="tab-btn" id="tabBtnProducts" onclick="showAdminTab('products')">✏️ Produtos</button><button class="tab-btn" id="tabBtnNotif" onclick="showAdminTab('notif')">🔔 Notificações</button><button class="tab-btn" id="tabBtnConfig" onclick="showAdminTab('config')">⚙️ Config</button></div><div id="adminTabDash"><div class="dash"><div><b id="dashSales">R$0</b><span>Vendas Finalizadas ✅</span></div><div><b id="dashOrders">0</b><span>Vendas Finalizadas</span></div><div><b id="dashPending">0</b><span>Aguardando</span></div><div><b id="dashStock">0</b><span>Itens em Estoque</span></div></div><p style="font-size:12px;color:#666;background:#fff3cd;padding:10px;border-radius:10px">💡 O Total em Vendas só conta quando você clica em <b>Concluído</b> no pedido!</p><h3>Últimos Pedidos Finalizados</h3><div id="dashLastOrders"></div></div><div id="adminTabOrders" style="display:none"><h3>Todos os Pedidos</h3><p style="font-size:12px;color:#666">Quando a cliente finaliza, cai aqui! Só vira venda quando você clicar em Concluído!</p><div id="ordersList"></div></div><div id="adminTabStock" style="display:none"><h3>Estoque - Controle Rápido</h3><p style="font-size:12px;color:#666">Aperta + ou - pra mudar a quantidade!</p><div id="stockList"></div></div><div id="adminTabProducts" style="display:none"><h3 id="formTitle">Adicionar Produto Novo</h3><input class="field" id="newName" placeholder="Nome do produto"><input class="field" id="newPrice" type="number" placeholder="Preço - ex: 10 ou 15"><input class="field" id="newStock" type="number" placeholder="Estoque - quantos você tem? Ex: 10"><select class="field" id="newCat"><option value="Lábios">Lábios - Maquiagem</option><option value="Pele">Pele - Maquiagem</option><option value="Olhos">Olhos - Maquiagem</option><option value="Corpo">Corpo - Cosméticos</option><option value="Cabelo">Cabelo - Cosméticos</option><option value="Acessórios">Acessórios - Cosméticos</option><option value="Íntimo">Íntimo - Cosméticos</option><option value="Novidades">Novidades</option></select><label style="display:flex;align-items:center;gap:6px;margin:8px 0;font-size:14px"><input type="checkbox" id="newIsNew" class="check"> Marcar como NOVIDADE?</label><div class="tip">💡 Sobe a foto no <b>postimages.org</b>, copia o link e cola aqui!</div><input class="field" id="newImageUrl" placeholder="🔗 Colar link da foto aqui" oninput="previewUrl(this.value)"><p style="font-size:12px;color:#888;text-align:center">ou da galeria:</p><label class="file-btn">Adicionar Foto da Galeria<input type="file" id="newFile" accept="image/*" style="display:none" onchange="previewProduct(this)"></label><img id="newPreview" class="preview"><textarea class="field" id="newDesc" placeholder="Descrição do produto..."></textarea><button class="btn" style="width:100%" id="saveProductBtn" onclick="saveProduct()">Adicionar Produto</button><button class="btn2" style="width:100%;margin-top:8px;display:none" id="cancelEditBtn" onclick="cancelEdit()">Cancelar Edição</button><hr style="margin:16px 0"><h3>Meus Produtos - Editar / Excluir</h3><div id="adminList"></div></div><div id="adminTabNotif" style="display:none"><h3>🔔 Mandar Notificação pras Clientes</h3><p style="font-size:12px;color:#666">Escreve aqui e quando a cliente abrir o site, aparece pra ela!</p><input class="field" id="notifTitle" placeholder="Título - ex: PROMOÇÃO HOJE!"><textarea class="field" id="notifMsg" placeholder="Mensagem - ex: Tudo R$10 hoje!"></textarea><button class="btn" style="width:100%" onclick="sendNotification()">Enviar Notificação pra Todo Mundo</button><hr style="margin:14px 0"><h3>Últimas Notificações Enviadas</h3><div id="adminNotifList"></div></div><div id="adminTabConfig" style="display:none"><h3>Meus Dados de Acesso</h3><p style="font-size:12px;color:#666">Aqui você troca sua senha</p><input class="field" id="admEmailSet" placeholder="E-mail"><input class="field" id="admPassSet" type="password" placeholder="Nova senha"><button class="btn" onclick="saveAdminAccess()">Salvar</button><hr style="margin:16px 0"><h3>Meu WhatsApp da Loja - IMPORTANTE!</h3><input class="field" id="shopPhone" placeholder="Seu WhatsApp da loja - só números"><button class="btn" onclick="savePhone()">Salvar Meu WhatsApp</button><p id="phoneSaved" style="font-size:12px;color:green;margin-top:6px"></p><hr style="margin:16px 0"><h3>Foto Principal - Banner da Loja</h3><div class="tip">💡 Sobe no postimages.org e cola o link aqui!</div><input class="field" id="heroImageUrl" placeholder="🔗 Colar link da foto do banner aqui"><button class="btn" onclick="saveHeroUrl()">Salvar Foto do Banner por Link</button><p style="font-size:12px;color:#888;text-align:center;margin:8px 0">ou da galeria:</p><label class="file-btn">Adicionar Foto do Banner da Galeria<input type="file" id="heroFile" accept="image/*" style="display:none" onchange="previewHero(this)"></label><img id="heroPreview" class="preview"><button class="btn" onclick="saveHero()">Salvar Foto do Banner da Galeria</button><br><button class="btn2" style="width:100%;margin-top:14px" onclick="logoutAdmin()">Sair da ADM - Voltar pra Loja</button></div></div></div></div>
-<div class="toast" id="toast"></div>
+
+<div id="cartOverlay" class="overlay hidden" onclick="if(event.target===this)closeOverlay('cartOverlay')"><aside class="drawer"><div class="modal-head"><h3>Sua sacola</h3><button class="close" onclick="closeOverlay('cartOverlay')">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><div class="field"><label>Seu nome</label><input id="buyerName" placeholder="Nome completo"></div><div class="field"><label>WhatsApp</label><input id="buyerPhone" placeholder="(00) 00000-0000"></div><div class="field"><label>Como deseja receber?</label><select id="delivery"><option value="Entrega">Entrega</option><option value="Retirada">Retirada</option></select></div><div class="field" id="neighborhoodField"><label>Bairro para entrega</label><input id="neighborhood" placeholder="Seu bairro"></div><div class="field"><label>Observações (opcional)</label><textarea id="orderObs" placeholder="Alguma informação sobre o pedido?"></textarea></div><button class="primary" style="width:100%" onclick="checkout()">FINALIZAR PEDIDO</button><p class="hint">Seu pedido será registrado e você poderá continuar o atendimento pelo WhatsApp.</p></aside></div>
+
+<div id="genericModal" class="overlay center hidden" onclick="if(event.target===this)closeOverlay('genericModal')"><div class="modal"><div class="modal-head"><h3 id="modalTitle">LLYS</h3><button class="close" onclick="closeOverlay('genericModal')">×</button></div><div id="modalBody"></div></div></div>
+
+<div id="admin" class="admin-shell hidden">
+ <div class="adminbar"><div class="wrap"><a class="brand" href="#" onclick="showStore()">LLYS<small>PAINEL ADMINISTRATIVO</small></a><div><button class="secondary" onclick="showStore()">Voltar à loja</button> <button class="smallbtn danger" onclick="adminLogout()">Sair</button></div></div></div>
+ <div class="wrap admin-layout"><aside class="side" id="adminNav"><button class="active" data-tab="dashboard" onclick="adminTab('dashboard',this)">Visão geral</button><button data-tab="products" onclick="adminTab('products',this)">Produtos e estoque</button><button data-tab="orders" onclick="adminTab('orders',this)">Pedidos</button><button data-tab="banners" onclick="adminTab('banners',this)">Banner da loja</button><button data-tab="notifications" onclick="adminTab('notifications',this)">Notificações</button><button data-tab="settings" onclick="adminTab('settings',this)">Configurações</button></aside><main class="admin-main" id="adminContent"></main></div>
+</div>
+
 <script>
-const SUPABASE_URL = "https://ghlyidhfshupavobyimv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_MYOjQ6XQivDuXN8Q0P52wA_RIDO19hj";
-const SUPABASE_HEADERS = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
-function safeGet(k,d){try{var v=localStorage.getItem(k);if(!v) return d;return JSON.parse(v)}catch(e){return d}}
-var products = [];
-var orders=safeGet('llys_orders',[]);
-var notifications=safeGet('llys_notifs',[]);
-var heroImg="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800";
-try{var h=localStorage.getItem('llys_hero'); if(h) heroImg=h;}catch(e){}
-var shopPhone="";
-try{var sp=localStorage.getItem('llys_phone'); if(sp) shopPhone=sp;}catch(e){}
-var adminEmail="admin@llys.com";
-try{var ae=localStorage.getItem('llys_admin_email'); if(ae) adminEmail=ae;}catch(e){}
-var adminPass="1234";
-try{var ap=localStorage.getItem('llys_admin_pass'); if(ap) adminPass=ap;}catch(e){}
-var customerName=""; var customerPhone="";
-try{customerName=localStorage.getItem('llys_cust_name')||""; customerPhone=localStorage.getItem('llys_cust_phone')||"";}catch(e){}
-var tempHero="", tempProduct="", editingId=null, isAdmin=false, selectedSubject='finalizar';
-var lastSeenNotif=0;
-try{lastSeenNotif=Number(localStorage.getItem('llys_last_seen_notif')||0);}catch(e){}
-document.getElementById('heroImage').src=heroImg;
-var cats=["Todos","Novidades","Lábios","Pele","Olhos","Corpo","Cabelo","Acessórios","Íntimo"];
-var activeCat="Todos", cart=[], current=null, clicks=0;
-if(customerName && customerPhone){document.getElementById('welcomeScreen').style.display='none';document.getElementById('welcomeName').innerHTML="OI, "+customerName.split(' ')[0].toUpperCase()+"! TUDO R$10 OU R$15"}
-document.getElementById('logoClick').onclick=function(){clicks++; if(clicks>=5){clicks=0;document.getElementById('adminModal').classList.add('open')}};
-async function loadProducts(){
-  try{
-    var res = await fetch(SUPABASE_URL + "/rest/v1/produtos?select=*&order=id.asc", {headers: SUPABASE_HEADERS});
-    var data = await res.json();
-    products = data.map(function(p){
-      return {id:p.id, name:p.name, cat:p.cat, price:Number(p.price), stock:p.stock, desc:p.description||"", img:p.img, isNew: !!p.is_new};
-    });
-  }catch(e){ products = []; }
-  render();
+const SUPABASE_URL = "https://ahppvvcramdkepifyway.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_FYnz_ngqzCObcXd25CkIyw_EgVImnYx";
+const BUCKET = "llys-images";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const CATEGORIES = ["Maquiagem","Cosméticos","Lábios","Pele","Olhos","Corpo","Cabelo","Acessórios","Íntimo"];
+let products=[], cart=[], favorites=JSON.parse(localStorage.getItem("llys_favs")||"[]"), activeCategory="Todas", currentAdmin=null, ordersCache=[];
+const money=v=>(Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function notify(msg){alert(msg)}
+function closeOverlay(id){document.getElementById(id).classList.add("hidden")}
+function showOverlay(id){document.getElementById(id).classList.remove("hidden")}
+function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent=label||"Aguarde..."}else btn.textContent=btn.dataset.old||btn.textContent}
+async function loadStore(){
+ document.getElementById("year").textContent=new Date().getFullYear();
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){console.error(error);document.getElementById("allProducts").innerHTML='<div class="empty">Não foi possível carregar os produtos agora.</div>'}else products=data||[];
+ renderCategories();renderProducts();renderNewProducts();renderCartCount();loadPublicSettings();
 }
-function readFile(input,cb){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){cb(e.target.result)};r.readAsDataURL(f)}
-function previewHero(inp){readFile(inp,function(url){tempHero=url;var p=document.getElementById('heroPreview');p.src=url;p.style.display='block'})}
-function previewProduct(inp){readFile(inp,function(url){tempProduct=url;var p=document.getElementById('newPreview');p.src=url;p.style.display='block'})}
-function previewUrl(url){if(!url) return; tempProduct=url; var p=document.getElementById('newPreview'); p.src=url; p.style.display='block';}
-function enterStore(){
-  try{
-    var nEl=document.getElementById('custName');
-    var pEl=document.getElementById('custPhone');
-    var errEl=document.getElementById('enterError');
-    var n=nEl.value.trim();
-    var p=pEl.value.replace(/\D/g,'');
-    if(n.length<2){ if(errEl) errEl.innerText='Coloca seu nome, linda!'; showToast('Coloca seu nome, linda!'); return; }
-    if(p.length<10){ if(errEl) errEl.innerText='Coloca seu WhatsApp com DDD, só números! Ex: 86999999999'; showToast('Coloca seu WhatsApp com DDD, só números!'); return; }
-    customerName=n; customerPhone=p;
-    try{localStorage.setItem('llys_cust_name',n); localStorage.setItem('llys_cust_phone',p);}catch(e){}
-    document.getElementById('welcomeScreen').style.display='none';
-    document.getElementById('welcomeName').innerHTML="OI, "+n.split(' ')[0].toUpperCase()+"! TUDO R$10 OU R$15";
-    showToast('Bem-vinda, '+n.split(' ')[0]+'!');
-    checkNewNotifications();
-  }catch(e){ document.getElementById('welcomeScreen').style.display='none'; }
+function renderCategories(){
+ const el=document.getElementById("categoryList");const vals=["Todas",...new Set(products.map(p=>p.category).filter(Boolean))];
+ el.innerHTML=vals.map(c=>`<button class="chip ${activeCategory===c?'active':''}" onclick="activeCategory='${esc(c).replace(/'/g,"\\'")}';renderCategories();renderProducts()">${esc(c)}</button>`).join("");
 }
-document.getElementById('enterBtn').onclick=enterStore;
-function logoutCustomer(){try{localStorage.removeItem('llys_cust_name');localStorage.removeItem('llys_cust_phone');}catch(e){}customerName="";customerPhone="";cart=[];updateCart();closeModal('loginModal');document.getElementById('custName').value="";document.getElementById('custPhone').value="";document.getElementById('welcomeScreen').style.display='flex';document.getElementById('welcomeName').innerHTML="TUDO R$10 OU R$15";showToast('Você saiu!')}
-function goHome(){activeCat="Todos";render();window.scrollTo({top:0,behavior:'smooth'})}
-function goCategories(){var groups={"Maquiagem":["Lábios","Pele","Olhos"],"Cosméticos - Corpo e Cabelo":["Corpo","Cabelo"],"Cosméticos - Outros":["Acessórios","Íntimo"],"Outros":["Todos","Novidades"]};var html="";for(var g in groups){html+="<h4 style='margin:12px 0 6px;color:#d6336c'>"+g+"</h4>"+groups[g].map(function(c){return '<button class="field" style="text-align:left;font-weight:bold" onclick="chooseCat(\''+c+'\')">'+c+' - ver produtos</button>'}).join('') }document.getElementById('catList').innerHTML=html;document.getElementById('catModal').classList.add('open')}
-function chooseCat(c){activeCat=c;render();closeModal('catModal');document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
-function renderCats(){document.getElementById('cats').innerHTML=cats.map(function(c){return '<div class="cat '+(c===activeCat?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</div>'}).join('')}
-function card(p){var st=p.stock!==undefined?p.stock:10;return '<div class="card" onclick="openProduct('+p.id+')">'+(p.isNew?'<span class="new-badge">NOVIDADE</span>':'')+'<img src="'+p.img+'"><h4>'+p.name+'</h4><p>'+p.cat+' | 4.9 '+(st<=3?'<span class="stock-low"> - Só '+st+' no estoque!</span>':'')+'</p><div class="price"><b>R$'+p.price+',00</b><button class="add" onclick="event.stopPropagation();addCart('+p.id+')">+</button></div></div>'}
-function render(){try{
-var list=products.filter(function(p){if(activeCat==="Todos") return true; if(activeCat==="Novidades") return p.isNew || p.cat==="Novidades"; return p.cat===activeCat});var q=document.getElementById('searchInput').value.toLowerCase();if(q) list=list.filter(function(p){return p.name.toLowerCase().includes(q)});document.getElementById('grid').innerHTML=list.map(card).join('')||"<p style='padding:10px'>Nenhum produto encontrado.</p>";document.getElementById('grid2').innerHTML=products.slice(0,10).map(card).join('');renderCats();renderAdminList();renderStockList();renderOrders();renderDash();renderNotifications();var ph=document.getElementById('shopPhone');if(ph) ph.value=shopPhone;var ps=document.getElementById('phoneSaved');if(ps) ps.innerText=shopPhone?("WhatsApp salvo!"): "Ainda não salvou!";var ae2=document.getElementById('admEmailSet');if(ae2) ae2.value=adminEmail;var pa=document.getElementById('phoneAlert');if(pa){ if(!shopPhone){pa.style.display='block'; pa.innerHTML="⚠️ ATENÇÃO: Você ainda não configurou o WhatsApp! Vai em Config e salva!"} else {pa.style.display='none';}}}catch(e){}}
-function setCat(c){activeCat=c;render()}
-function openProduct(id){current=products.find(function(p){return p.id===id});document.getElementById('mImg').src=current.img;document.getElementById('mName').innerText=current.name;document.getElementById('mCat').innerText=current.cat;document.getElementById('mStock').innerText="Estoque: "+(current.stock!==undefined?current.stock:10)+" unidades";document.getElementById('mDesc').innerText=current.desc||"Sem descrição.";document.getElementById('mPrice').innerText="R$"+current.price+",00";document.getElementById('productModal').classList.add('open')}
-function addCart(id){var p=products.find(function(x){return x.id===id});if((p.stock||0)<=0){showToast('Esse produto acabou!');return}cart.push(p);updateCart();showToast(p.name+" adicionado!")}
-function addToCartFromModal(){addCart(current.id);closeModal('productModal');openCart()}
-function removeFromCart(index){var removed=cart[index].name;cart.splice(index,1);updateCart();showToast(removed+" removido!")}
-function clearCart(){if(!cart.length){showToast('Carrinho já está vazio!');return}cart=[];updateCart();showToast('Carrinho limpo!')}
-function updateCart(){document.getElementById('cartCount').innerText=cart.length;var total=cart.reduce(function(s,p){return s+p.price},0);document.getElementById('cartTotal').innerText="Total: R$"+total+",00";document.getElementById('cartItems').innerHTML=cart.length?cart.map(function(p,i){return '<div class="cart-item"><img src="'+p.img+'"><div style="flex:1"><b style="font-size:14px">'+p.name+'</b><br><span style="color:#d6336c;font-weight:bold">R$'+p.price+',00</span></div><button class="remove-btn" onclick="removeFromCart('+i+')">X</button></div>'}).join(''):"<p>Seu carrinho está vazio.</p>"}
-function openCart(){updateCart();document.getElementById('cartModal').classList.add('open')}
-function openLogin(){if(isAdmin){document.getElementById('adminModal').classList.add('open');return}document.getElementById('profileInfo').innerText=customerName?("Você está logada como: "+customerName):"Ainda não entrou!";document.getElementById('profileName').value=customerName;document.getElementById('profilePhone').value=customerPhone;document.getElementById('loginModal').classList.add('open')}
-function saveProfile(){var n=document.getElementById('profileName').value.trim(),p=document.getElementById('profilePhone').value.replace(/\D/g,'');if(n.length<2||p.length<10){showToast('Coloca nome e WhatsApp certinho!');return}customerName=n;customerPhone=p;try{localStorage.setItem('llys_cust_name',n);localStorage.setItem('llys_cust_phone',p);}catch(e){}showToast('Perfil salvo!');closeModal('loginModal')}
-function closeModal(id){document.getElementById(id).classList.remove('open')}
-function selectSubject(s){selectedSubject=s;['finalizar','duvida','entrega','conversar'].forEach(function(k){document.getElementById('opt-'+k).classList.toggle('active',k===s)});var btn=document.getElementById('checkoutBtn');if(s==='finalizar') btn.innerText='Finalizar pelo WhatsApp';if(s==='duvida') btn.innerText='Perguntar minha dúvida no WhatsApp';if(s==='entrega') btn.innerText='Verificar entrega no WhatsApp';if(s==='conversar') btn.innerText='Conversar no WhatsApp'}
-function checkout(){
-if(!shopPhone){showToast('A loja ainda não configurou o WhatsApp!');return}
-var total=cart.reduce(function(s,p){return s+p.price},0);
-var deliveryType=document.querySelector('input[name="deliveryType"]:checked')?.value || 'Entrega';
-var bairro=document.getElementById('custNeighborhood').value.trim();
-var obs=document.getElementById('custMessage').value.trim();
-var itemsText=cart.length?cart.map(function(p){return p.name}).join(", "):"Nenhum produto ainda";
-var msg="";
-if(selectedSubject==='finalizar'){
-if(!cart.length){showToast('Adicione um produto primeiro!');return}
-var order={id:Date.now(),date:new Date().toLocaleString('pt-BR'),customer:customerName||"Cliente",phone:customerPhone||"",items:cart.map(function(p){return p.name}),total:total,status:"Novo",delivery:deliveryType,neighborhood:bairro,obs:obs};
-orders.unshift(order);try{localStorage.setItem('llys_orders',JSON.stringify(orders));}catch(e){}
-cart.forEach(function(p){var prod=products.find(function(x){return x.id===p.id});if(prod && prod.stock>0) prod.stock--});render();
-msg="Oi LLYS! Sou "+customerName+"! Quero FINALIZAR meu pedido: "+itemsText+" - Total: R$"+total+",00 - Receber: "+deliveryType+(bairro?" - Bairro: "+bairro:"")+(obs?" - Obs: "+obs:"");
-} else if(selectedSubject==='duvida'){
-msg="Oi LLYS! Sou "+customerName+"! Tenho uma DÚVIDA: Produtos: "+itemsText+(obs?" - Dúvida: "+obs:"")+" Pode me ajudar?";
-} else if(selectedSubject==='entrega'){
-if(!bairro){showToast('Coloca seu bairro pra gente verificar a entrega!');return}
-msg="Oi LLYS! Sou "+customerName+"! Quero VERIFICAR A ENTREGA: Produtos: "+itemsText+" - Bairro: "+bairro+" - Quero: "+deliveryType+" - Total: R$"+total+",00 - Você entrega aqui? Quanto fica a taxa?"+(obs?" - Obs: "+obs:"");
-} else {
-msg="Oi LLYS! Sou "+customerName+"! Só quero CONVERSAR antes de comprar: Estou olhando: "+itemsText+(bairro?" - Bairro: "+bairro:"")+(obs?" - Falar sobre: "+obs:"")+" Pode falar comigo?";
+function productCard(p){
+ const fav=favorites.includes(String(p.id));
+ return `<article class="product"><div class="product-photo">${p.image_url?`<img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">`:'<span class="no-photo">Foto em breve</span>'}</div>${p.is_new?'<span class="tag">NOVIDADE</span>':''}<div class="product-info"><div class="product-cat">${esc(p.category||"LLYS")}</div><div class="product-name">${esc(p.name)}</div><div class="product-desc">${esc(p.description||"")}</div><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart('${String(p.id)}')">ADICIONAR À SACOLA</button><button class="add" style="background:white;margin-top:5px" onclick="toggleFavorite('${String(p.id)}')">${fav?'♥':'♡'} Favoritar</button></div></article>`;
 }
-window.open("https://wa.me/55"+shopPhone.replace(/\D/g,'')+"?text="+encodeURIComponent(msg));
-if(selectedSubject==='finalizar'){cart=[];updateCart();}
-closeModal('cartModal');showToast('Abrindo WhatsApp...');
+function renderProducts(){
+ let list=products.filter(p=>activeCategory==="Todas"||p.category===activeCategory);
+ const sort=document.getElementById("sortProducts")?.value||"recent";
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("allProducts").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">Ainda não há produtos nesta categoria.</div>';
 }
-function showToast(t){var e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(function(){e.style.display='none'},2500)}
-function checkAdmin(){var e=document.getElementById('adminEmail').value.trim().toLowerCase(),p=document.getElementById('adminPass').value;if(e===adminEmail.toLowerCase() && p===adminPass){isAdmin=true;document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';showToast('Bem-vinda ao Gerenciamento!');updateAdminNav();render()}else{showToast('E-mail ou senha errados!')}document.getElementById('adminPass').value=''}
-function logoutAdmin(){isAdmin=false;document.getElementById('adminPanel').style.display='none';document.getElementById('adminLogin').style.display='block';closeModal('adminModal');updateAdminNav();showToast('Você saiu da ADM!')}
-function updateAdminNav(){var nav=document.getElementById('bottomNav');if(isAdmin){nav.innerHTML='<div onclick="goHome()"><span style="font-size:20px">🏠</span>Início Loja</div><div onclick="document.getElementById(\'adminModal\').classList.add(\'open\');showAdminTab(\'dash\')"><span style="font-size:20px">📊</span>Painel</div><div onclick="document.getElementById(\'adminModal\').classList.add(\'open\');showAdminTab(\'orders\')"><span style="font-size:20px">🛒</span>Pedidos ('+orders.length+')</div><div onclick="document.getElementById(\'adminModal\').classList.add(\'open\');showAdminTab(\'stock\')"><span style="font-size:20px">📦</span>Estoque</div><div onclick="logoutAdmin()"><span style="font-size:20px">🚪</span>Sair ADM</div>'}else{nav.innerHTML='<div class="active" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Início</div><div onclick="goCategories()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Categorias</div><div onclick="showToast(\'Seus favoritos aparecem aqui\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Favoritos</div><div onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Pedidos</div><div onclick="openLogin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</div>'}}
-function showAdminTab(tab){['dash','orders','stock','products','notif','config'].forEach(function(t){document.getElementById('adminTab'+t.charAt(0).toUpperCase()+t.slice(1)).style.display=t===tab?'block':'none';document.getElementById('tabBtn'+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle('active',t===tab)})}
-function renderDash(){
-var finished=orders.filter(function(o){return o.status==="Concluído"});
-var pending=orders.filter(function(o){return o.status!=="Concluído"});
-var total=finished.reduce(function(s,o){return s+o.total},0);
-document.getElementById('dashSales').innerText="R$"+total+",00";
-document.getElementById('dashOrders').innerText=finished.length;
-document.getElementById('dashPending').innerText=pending.length;
-document.getElementById('dashStock').innerText=products.reduce(function(s,p){return s+(p.stock||0)},0);
-document.getElementById('dashLastOrders').innerHTML=finished.slice(0,3).map(function(o){return '<div class="order-card"><b>'+o.customer+'</b> - R$'+o.total+',00 ✅<br><small>'+o.date+' - '+o.status+'</small><br><small>'+o.items.join(', ')+'</small></div>'}).join('')||"<p>Nenhuma venda finalizada ainda.</p>"
+function renderNewProducts(){let list=products.filter(p=>p.is_new).slice(0,4);document.getElementById("newProducts").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">As próximas novidades aparecerão aqui.</div>'}
+function addToCart(id){const p=products.find(x=>String(x.id)===id);if(!p)return;const line=cart.find(x=>String(x.id)===id);if(line)line.qty++;else cart.push({...p,qty:1});renderCartCount();notify("Produto adicionado à sacola!")}
+function renderCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("favCount").textContent=favorites.length}
+function openCart(){
+ const el=document.getElementById("cartItems");
+ el.innerHTML=cart.length?cart.map(p=>`<div class="cartline"><img src="${esc(p.image_url||"")}" onerror="this.style.visibility='hidden'"><div class="cartline-info"><b>${esc(p.name)}</b><small>${money(p.price)} cada</small></div><div class="qty"><button onclick="changeQty('${p.id}',-1)">−</button>${p.qty}<button onclick="changeQty('${p.id}',1)">+</button></div></div>`).join(""):'<div class="empty">Sua sacola está vazia.</div>';
+ document.getElementById("cartTotal").textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ document.getElementById("neighborhoodField").style.display=document.getElementById("delivery").value==="Entrega"?"block":"none";
+ showOverlay("cartOverlay");
 }
-function renderOrders(){document.getElementById('ordersList').innerHTML=orders.map(function(o){return '<div class="order-card"><b>Pedido #'+String(o.id).slice(-4)+' - '+o.customer+'</b> <span style="background:'+(o.status==='Concluído'?'#d4edda':'#ffeef5')+';padding:4px 8px;border-radius:20px;font-size:11px">'+o.status+(o.status==='Concluído'?' ✅ Venda contada!':' - Ainda não contou')+'</span><br><small>'+o.date+' - WhatsApp: '+o.phone+' '+(o.delivery?"| "+o.delivery:"")+' '+(o.neighborhood?"| Bairro: "+o.neighborhood:"")+'</small><br><p style="margin:6px 0">'+o.items.join(', ')+'</p>'+(o.obs?"<p style='font-size:12px;color:#666'>Obs: "+o.obs+"</p>":"")+'<b>Total: R$'+o.total+',00</b><br><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn2" onclick="changeOrderStatus('+o.id+',\'Em preparo\')">Em preparo</button><button class="btn2" onclick="changeOrderStatus('+o.id+',\'Enviado\')">Enviado</button><button class="btn" onclick="changeOrderStatus('+o.id+',\'Concluído\')">✅ Concluído - Contar como Venda!</button><button style="background:#ffeef5;border:none;padding:8px 12px;border-radius:20px" onclick="deleteOrder('+o.id+')">Excluir</button></div></div>'}).join('')||"<p>Nenhum pedido ainda.</p>"}
-function changeOrderStatus(id,status){var o=orders.find(function(x){return x.id===id});if(o){o.status=status;try{localStorage.setItem('llys_orders',JSON.stringify(orders));}catch(e){}render();if(status==='Concluído'){showToast('Venda finalizada! Agora contou no Total!')}else{showToast('Pedido atualizado para: '+status)}}}
-function deleteOrder(id){if(!confirm('Excluir esse pedido?'))return;orders=orders.filter(function(o){return o.id!==id});try{localStorage.setItem('llys_orders',JSON.stringify(orders));}catch(e){}render()}
-function renderStockList(){document.getElementById('stockList').innerHTML=products.map(function(p){return '<div class="admin-item"><img src="'+p.img+'"><div style="flex:1"><b>'+p.name+'</b><br><small>'+p.cat+' - R$'+p.price+'</small><br><small style="color:'+((p.stock||0)<=3?'red':'green')+'">Estoque: '+(p.stock||0)+'</small></div><button class="stock-btn" onclick="changeStock('+p.id+',-1)">-</button><b>'+(p.stock||0)+'</b><button class="stock-btn" onclick="changeStock('+p.id+',1)">+</button><button onclick="startEdit('+p.id+');showAdminTab(\'products\')" style="background:#ff8fab;color:#fff;border:none;padding:8px 10px;border-radius:8px">Editar</button></div>'}).join('')}
-async function changeStock(id,delta){var p=products.find(function(x){return x.id===id});var novo=Math.max(0,(p.stock||0)+delta);await fetch(SUPABASE_URL+"/rest/v1/produtos?id=eq."+id,{method:"PATCH",headers:SUPABASE_HEADERS,body:JSON.stringify({stock:novo})});p.stock=novo;render()}
-function saveAdminAccess(){var e=document.getElementById('admEmailSet').value.trim().toLowerCase(),p=document.getElementById('admPassSet').value;if(!e.includes('@')||!e.includes('.')){showToast('Coloca um e-mail válido!');return}if(p.length<4){showToast('Senha tem que ter no mínimo 4!');return}adminEmail=e;adminPass=p;try{localStorage.setItem('llys_admin_email',e);localStorage.setItem('llys_admin_pass',p);}catch(e2){}showToast('Dados salvos!')}
-function savePhone(){var v=document.getElementById('shopPhone').value.replace(/\D/g,'');if(v.length<10){showToast('Coloque seu número com DDD, só números!');return}shopPhone=v;try{localStorage.setItem('llys_phone',v);}catch(e){}render();showToast('WhatsApp salvo!')}
-function saveHero(){if(!tempHero){showToast('Escolha uma foto primeiro!');return}try{localStorage.setItem('llys_hero',tempHero);document.getElementById('heroImage').src=tempHero;showToast('Banner atualizado!')}catch(e){showToast('Foto muito grande, tenta uma menor!')}}
-function saveHeroUrl(){var u=document.getElementById('heroImageUrl').value.trim();if(!u){showToast('Cola o link da foto primeiro!');return}try{localStorage.setItem('llys_hero',u);document.getElementById('heroImage').src=u;showToast('Banner por link salvo! Agora todo mundo vai ver!')}catch(e){showToast('Não deu, tenta outro link!')}}
-async function saveProduct(){var n=document.getElementById('newName').value,p=document.getElementById('newPrice').value,st=document.getElementById('newStock').value,c=document.getElementById('newCat').value||"Lábios",isNew=document.getElementById('newIsNew').checked,d=document.getElementById('newDesc').value||"Produto novo LLYS";var urlVal=document.getElementById('newImageUrl').value.trim();if(!n||!p){showToast('Coloque nome e preço!');return}var body={name:n,cat:c,price:Number(p),stock:st===""?10:Number(st),description:d,img:urlVal||tempProduct||"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400",is_new:isNew};if(editingId){await fetch(SUPABASE_URL+"/rest/v1/produtos?id=eq."+editingId,{method:"PATCH",headers:SUPABASE_HEADERS,body:JSON.stringify(body)});showToast('Produto editado no banco! Vai atualizar pra todo mundo!')}else{await fetch(SUPABASE_URL+"/rest/v1/produtos",{method:"POST",headers:SUPABASE_HEADERS,body:JSON.stringify(body)});showToast('Produto adicionado no banco!')}cancelEdit();loadProducts();}
-function startEdit(id){var prod=products.find(function(x){return x.id===id});editingId=id;document.getElementById('newName').value=prod.name;document.getElementById('newPrice').value=prod.price;document.getElementById('newStock').value=prod.stock||0;document.getElementById('newCat').value=prod.cat;document.getElementById('newDesc').value=prod.desc;document.getElementById('newIsNew').checked=!!prod.isNew;document.getElementById('newImageUrl').value=prod.img && prod.img.startsWith('http') && !prod.img.includes('unsplash') ? prod.img : "";tempProduct="";var pv=document.getElementById('newPreview');pv.src=prod.img;pv.style.display='block';document.getElementById('formTitle').innerText="Editando: "+prod.name;document.getElementById('saveProductBtn').innerText="Salvar Edição";document.getElementById('cancelEditBtn').style.display='block';document.getElementById('newName').scrollIntoView({behavior:'smooth'});showToast('Agora edita e clica em Salvar Edição!')}
-function cancelEdit(){editingId=null;tempProduct="";document.getElementById('newName').value="";document.getElementById('newPrice').value="";document.getElementById('newStock').value="";document.getElementById('newCat').value="Lábios";document.getElementById('newDesc').value="";document.getElementById('newIsNew').checked=false;document.getElementById('newImageUrl').value="";document.getElementById('newPreview').style.display='none';document.getElementById('formTitle').innerText="Adicionar Produto Novo";document.getElementById('saveProductBtn').innerText="Adicionar Produto";document.getElementById('cancelEditBtn').style.display='none'}
-async function delProduct(id){if(!confirm('Excluir esse produto? Vai sumir pra todo mundo!'))return;await fetch(SUPABASE_URL+"/rest/v1/produtos?id=eq."+id,{method:"DELETE",headers:SUPABASE_HEADERS});showToast('Produto excluído do banco!');loadProducts();}
-function renderAdminList(){document.getElementById('adminList').innerHTML=products.map(function(p){return '<div class="admin-item"><img src="'+p.img+'"><div style="flex:1"><b>'+p.name+'</b><br><small>R$'+p.price+' - '+p.cat+' | Estoque: '+(p.stock||0)+' '+(p.isNew?'| NOVIDADE':'')+'</small><br><small style="color:#888">'+(p.desc||'').slice(0,40)+'...</small></div><button onclick="startEdit('+p.id+')" style="background:#ff8fab;color:#fff;border:none;padding:8px 12px;border-radius:8px">Editar</button><button onclick="delProduct('+p.id+')" style="background:#ff5a8a;color:#fff;border:none;padding:8px 12px;border-radius:8px">Excluir</button></div>'}).join('')}
-function askNotificationPermission(){
-  if(!("Notification" in window)){ showToast('Seu celular não suporta notificação!'); return; }
-  Notification.requestPermission().then(function(perm){
-    if(perm==="granted"){ showToast('Notificações ativadas! 💖'); try{ new Notification("LLYS MAKE 💖",{body:"Prontinho! Agora você vai receber as novidades da LLYS!"});}catch(e){} }
-    else if(perm==="denied"){ showToast('Você bloqueou! Vai nas configurações do Chrome e permite!'); }
-    else { showToast('Você ainda não permitiu!'); }
-    renderNotifications();
-  });
+document.getElementById("delivery").addEventListener("change",e=>document.getElementById("neighborhoodField").style.display=e.target.value==="Entrega"?"block":"none");
+function changeQty(id,d){const p=cart.find(x=>String(x.id)===String(id));if(!p)return;p.qty+=d;if(p.qty<=0)cart=cart.filter(x=>x!==p);openCart();renderCartCount()}
+function toggleFavorite(id){favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);localStorage.setItem("llys_favs",JSON.stringify(favorites));renderCartCount();renderProducts();renderNewProducts()}
+function openFavorites(){const list=products.filter(p=>favorites.includes(String(p.id)));document.getElementById("modalTitle").textContent="Seus favoritos";document.getElementById("modalBody").innerHTML=list.length?`<div class="products" style="grid-template-columns:repeat(2,1fr)">${list.map(productCard).join("")}</div>`:'<p class="hint">Você ainda não favoritou nenhum produto.</p>';showOverlay("genericModal")}
+async function checkout(){
+ if(!cart.length)return notify("Sua sacola está vazia.");
+ const customer=document.getElementById("buyerName").value.trim(),phone=document.getElementById("buyerPhone").value.trim(),delivery=document.getElementById("delivery").value,neighborhood=document.getElementById("neighborhood").value.trim(),obs=document.getElementById("orderObs").value.trim();
+ if(!customer||!phone)return notify("Preencha seu nome e WhatsApp.");
+ if(delivery==="Entrega"&&!neighborhood)return notify("Informe seu bairro para entrega.");
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0),items=cart.map(p=>({id:p.id,name:p.name,price:p.price,quantity:p.qty}));
+ const {error}=await db.from("orders").insert([{order_date:new Date().toISOString(),customer,phone,items,total,status:"Aguardando",delivery,neighborhood,obs}]);
+ if(error){console.error(error);return notify("Não foi possível registrar o pedido. Tente novamente ou fale com a loja.")}
+ const setting=await db.from("store_settings").select("value").eq("key","whatsapp").maybeSingle();
+ const whatsapp=(setting.data?.value||"").replace(/\D/g,"");
+ let message=`Olá! Quero fazer um pedido na LLYS.%0A%0A${items.map(x=>`${x.quantity}x ${x.name} — ${money(x.price*x.quantity)}`).join("%0A")}%0A%0ATotal: ${money(total)}%0ANome: ${customer}%0ATelefone: ${phone}%0ARecebimento: ${delivery}%0ABairro: ${neighborhood}%0AObservações: ${obs}`;
+ cart=[];renderCartCount();closeOverlay("cartOverlay");
+ if(whatsapp)window.open(`https://wa.me/${whatsapp}?text=${message}`,"_blank");else notify("Pedido registrado! A loja ainda não cadastrou o WhatsApp nas configurações.");
 }
-function openNotifications(){
-  renderNotifications();
-  document.getElementById('notifModal').classList.add('open');
-  var perm="Não ativado";
-  if("Notification" in window){ if(Notification.permission==="granted") perm="✅ Ativado! Você vai receber!"; else if(Notification.permission==="denied") perm="❌ Bloqueado! Vai nas configurações e permite!"; else perm="⚠️ Ainda não permitiu! Clica em Ativar!"; }
-  document.getElementById('notifStatus').innerText=perm;
+async function loadPublicSettings(){
+ const {data}=await db.from("store_settings").select("key,value").in("key",["banner_url","whatsapp"]);
+ const map=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));
+ if(map.banner_url){document.getElementById("heroImage").innerHTML=`<img src="${esc(map.banner_url)}" alt="Banner LLYS">`}
+ if(map.whatsapp)document.getElementById("footerWhatsapp").textContent="Atendimento pelo WhatsApp";
 }
-function renderNotifications(){
-  var unread=notifications.filter(function(n){return n.id>lastSeenNotif}).length;
-  var badge=document.getElementById('notifCount');
-  if(badge) badge.innerText=unread>0?unread:0;
-  var list=document.getElementById('notifList');
-  if(list){ list.innerHTML=notifications.slice(0,10).map(function(n){return '<div class="notif-card"><b>🔔 '+n.title+'</b><br><span style="font-size:13px">'+n.msg+'</span><br><small style="color:#888">'+n.date+'</small></div>'}).join('')||"<p>Nenhuma notificação ainda. Ativa o sininho pra receber!</p>"; }
-  var adminList=document.getElementById('adminNotifList');
-  if(adminList){ adminList.innerHTML=notifications.slice(0,10).map(function(n){return '<div class="notif-card"><b>'+n.title+'</b><br><span>'+n.msg+'</span><br><small>'+n.date+'</small></div>'}).join('')||"<p>Nenhuma notificação enviada ainda.</p>"; }
+function openAdminLogin(){
+ document.getElementById("modalTitle").textContent="Acesso administrativo";
+ document.getElementById("modalBody").innerHTML=`<p class="hint">Entre com o e-mail e a senha cadastrados na autenticação do Supabase.</p><form onsubmit="adminLogin(event)"><div class="field"><label>E-mail</label><input id="adminEmail" type="email" required autocomplete="username"></div><div class="field"><label>Senha</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><button class="primary" style="width:100%">ENTRAR NO PAINEL</button></form>`;
+ showOverlay("genericModal");
 }
-function markNotificationsRead(){
-  if(notifications.length){ lastSeenNotif=notifications[0].id; try{localStorage.setItem('llys_last_seen_notif',String(lastSeenNotif));}catch(e){} }
-  renderNotifications(); showToast('Notificações lidas!'); closeModal('notifModal');
+async function adminLogin(e){
+ e.preventDefault();const email=document.getElementById("adminEmail").value,password=document.getElementById("adminPassword").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error)return notify("Não foi possível entrar: "+error.message);
+ const {data:admin,error:checkError}=await db.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();
+ if(checkError||!admin){await db.auth.signOut();return notify("Este usuário não está autorizado como administrador.")}
+ currentAdmin=data.user;closeOverlay("genericModal");document.getElementById("store").classList.add("hidden");document.getElementById("admin").classList.remove("hidden");adminTab("dashboard",document.querySelector('[data-tab="dashboard"]'));
 }
-function sendNotification(){
-  var t=document.getElementById('notifTitle').value.trim();
-  var m=document.getElementById('notifMsg').value.trim();
-  if(!t||!m){ showToast('Coloca título e mensagem!'); return; }
-  var n={id:Date.now(),title:t,msg:m,date:new Date().toLocaleString('pt-BR')};
-  notifications.unshift(n);
-  try{localStorage.setItem('llys_notifs',JSON.stringify(notifications));}catch(e){}
-  document.getElementById('notifTitle').value=""; document.getElementById('notifMsg').value="";
-  renderNotifications(); showToast('Notificação enviada! 💖');
-  if("Notification" in window && Notification.permission==="granted"){ try{ new Notification("LLYS - "+t,{body:m}); }catch(e){} }
+async function adminLogout(){await db.auth.signOut();currentAdmin=null;showStore()}
+function showStore(){document.getElementById("admin").classList.add("hidden");document.getElementById("store").classList.remove("hidden");loadStore()}
+function adminTab(tab,btn){
+ document.querySelectorAll("#adminNav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ const c=document.getElementById("adminContent");
+ if(tab==="dashboard")dashboard(c);
+ if(tab==="products")productsAdmin(c);
+ if(tab==="orders")ordersAdmin(c);
+ if(tab==="banners")bannersAdmin(c);
+ if(tab==="notifications")notificationsAdmin(c);
+ if(tab==="settings")settingsAdmin(c);
 }
-function checkNewNotifications(){
-  var unread=notifications.filter(function(n){return n.id>lastSeenNotif});
-  if(unread.length && "Notification" in window && Notification.permission==="granted"){
-    try{ new Notification("LLYS 💖 - "+unread[0].title,{body:unread[0].msg}); }catch(e){}
-  }
-  if(unread.length){ showToast('Você tem '+unread.length+' notificação nova! Clica no sininho!'); }
+async function dashboard(c){
+ const {data:orders}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(8);
+ const all=orders||[];const done=all.filter(o=>o.status==="Concluído");
+ c.innerHTML=`<div class="eyebrow">RESUMO DA LOJA</div><h1 class="admin-title">Visão geral</h1><p class="hint">Acompanhe os pedidos e os produtos da LLYS.</p><div class="stats"><div class="stat"><small>Vendas concluídas (últimos 8 pedidos)</small><strong>${money(done.reduce((s,o)=>s+Number(o.total||0),0))}</strong></div><div class="stat"><small>Pedidos aguardando</small><strong>${all.filter(o=>o.status==="Aguardando").length}</strong></div><div class="stat"><small>Produtos cadastrados</small><strong>${products.length}</strong></div></div><div class="panel"><h3>Pedidos recentes</h3>${ordersTable(all.slice(0,5))}</div>`;
 }
-loadProducts();
-setTimeout(checkNewNotifications,1000);
+function ordersTable(list){if(!list.length)return '<p class="hint">Nenhum pedido encontrado.</p>';return `<div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Total</th><th>Recebimento</th><th>Status</th><th>Ação</th></tr></thead><tbody>${list.map(o=>`<tr><td>${esc(o.customer)}<br><small>${esc(o.phone)}</small></td><td>${money(o.total)}</td><td>${esc(o.delivery||"-")}</td><td>${esc(o.status||"Aguardando")}</td><td><button class="smallbtn" onclick="setOrderStatus(${o.id},'Concluído')">Concluir</button><button class="smallbtn danger" onclick="setOrderStatus(${o.id},'Cancelado')">Cancelar</button><button class="smallbtn" onclick="viewOrder(${o.id})">Ver</button></td></tr>`).join("")}</tbody></table></div>`}
+async function ordersAdmin(c){const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});if(error)return c.innerHTML='<div class="notice">Não foi possível carregar os pedidos.</div>';ordersCache=data||[];c.innerHTML=`<div class="eyebrow">ATENDIMENTO</div><h1 class="admin-title">Pedidos</h1><div class="panel">${ordersTable(ordersCache)}</div>`}
+async function setOrderStatus(id,status){const {error}=await db.from("orders").update({status}).eq("id",id);if(error)return notify("Erro ao atualizar pedido.");adminTab("orders",document.querySelector('[data-tab="orders"]'))}
+function viewOrder(id){const o=ordersCache.find(x=>x.id===id);if(!o)return;document.getElementById("modalTitle").textContent="Detalhes do pedido";document.getElementById("modalBody").innerHTML=`<p><b>${esc(o.customer)}</b> · ${esc(o.phone)}</p><p class="hint">${esc(o.delivery||"")} ${esc(o.neighborhood||"")}</p><div class="notice">${(o.items||[]).map(i=>`${esc(i.quantity)}x ${esc(i.name)} — ${money(i.price*i.quantity)}`).join("<br>")}</div><p><b>Total: ${money(o.total)}</b></p><p class="hint">Observações: ${esc(o.obs||"—")}</p>`;showOverlay("genericModal")}
+function productsAdmin(c){c.innerHTML=`<div class="eyebrow">CATÁLOGO</div><h1 class="admin-title">Produtos e estoque</h1><div class="panel"><h3 id="productFormTitle">Adicionar produto</h3><form id="productForm" onsubmit="saveProduct(event)"><input type="hidden" id="editProductId"><div class="field"><label>Nome do produto</label><input id="pName" required></div><div class="field-row"><div class="field"><label>Categoria</label><select id="pCategory">${CATEGORIES.map(x=>`<option>${x}</option>`).join("")}</select></div><div class="field"><label>Preço (R$)</label><input id="pPrice" type="number" min="0" step=".01" required></div></div><div class="field-row"><div class="field"><label>Quantidade em estoque</label><input id="pStock" type="number" min="0" step="1" value="0"></div><div class="field"><label>Marcar como novidade?</label><select id="pNew"><option value="false">Não</option><option value="true">Sim</option></select></div></div><div class="field"><label>Descrição</label><textarea id="pDescription"></textarea></div><div class="field"><label>Foto do produto</label><input id="pImage" type="file" accept="image/*"><p class="hint">A imagem será enviada diretamente para o armazenamento da LLYS.</p><img id="pPreview" class="hidden" style="width:90px;height:90px;object-fit:cover;border-radius:12px"></div><button class="primary" id="saveProductBtn">SALVAR PRODUTO</button> <button type="button" class="secondary" onclick="resetProductForm()">Limpar</button></form></div><div class="panel"><h3>Produtos cadastrados</h3><div id="adminProductsList">${adminProductRows()}</div></div>`}
+function adminProductRows(){if(!products.length)return '<p class="hint">Nenhum produto cadastrado.</p>';return `<div class="tablewrap"><table><thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody>${products.map(p=>`<tr><td><div class="admin-product">${p.image_url?`<img src="${esc(p.image_url)}">`:'<img>'}<b>${esc(p.name)}</b></div></td><td>${money(p.price)}</td><td>${Number(p.stock)||0}</td><td><button class="smallbtn" onclick="editProduct('${p.id}')">Editar</button><button class="smallbtn danger" onclick="deleteProduct('${p.id}')">Excluir</button></td></tr>`).join("")}</tbody></table></div>`}
+async function uploadImage(file,folder){
+ if(!file)return null;if(!file.type.startsWith("image/"))throw new Error("Escolha um arquivo de imagem.");
+ if(file.size>5*1024*1024)throw new Error("A imagem deve ter até 5 MB.");
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,9)}.${ext}`;
+ const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+ if(error)throw error;return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+async function saveProduct(e){
+ e.preventDefault();const btn=document.getElementById("saveProductBtn");setBusy(btn,true,"Salvando...");
+ try{
+  const id=document.getElementById("editProductId").value;let image_url=id?(products.find(p=>String(p.id)===id)?.image_url||null):null;
+  const file=document.getElementById("pImage").files[0];if(file)image_url=await uploadImage(file,"products");
+  const row={name:document.getElementById("pName").value.trim(),category:document.getElementById("pCategory").value,price:Number(document.getElementById("pPrice").value),stock:Number(document.getElementById("pStock").value)||0,is_new:document.getElementById("pNew").value==="true",description:document.getElementById("pDescription").value.trim(),image_url};
+  const result=id?await db.from("products").update(row).eq("id",id):await db.from("products").insert([row]);
+  if(result.error)throw result.error;notify("Produto salvo com sucesso!");await loadStore();adminTab("products",document.querySelector('[data-tab="products"]'));
+ }catch(err){console.error(err);notify("Não foi possível salvar: "+(err.message||"verifique as permissões do Supabase."))}finally{setBusy(btn,false)}
+}
+function editProduct(id){const p=products.find(x=>String(x.id)===id);if(!p)return;document.getElementById("editProductId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pStock").value=p.stock;document.getElementById("pNew").value=String(!!p.is_new);document.getElementById("pDescription").value=p.description||"";document.getElementById("productFormTitle").textContent="Editar produto";if(p.image_url){const im=document.getElementById("pPreview");im.src=p.image_url;im.classList.remove("hidden")}window.scrollTo({top:0,behavior:"smooth"})}
+function resetProductForm(){document.getElementById("productForm").reset();document.getElementById("editProductId").value="";document.getElementById("productFormTitle").textContent="Adicionar produto";document.getElementById("pPreview").classList.add("hidden")}
+async function deleteProduct(id){if(!confirm("Deseja excluir este produto?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)return notify("Não foi possível excluir: "+error.message);await loadStore();adminTab("products",document.querySelector('[data-tab="products"]'))}
+async function bannersAdmin(c){const {data}=await db.from("store_settings").select("value").eq("key","banner_url").maybeSingle();c.innerHTML=`<div class="eyebrow">APRESENTAÇÃO DA LOJA</div><h1 class="admin-title">Banner principal</h1><div class="panel"><h3>Foto de destaque</h3><p class="hint">Escolha a imagem principal que aparece no início da loja.</p><div class="field"><label>Enviar imagem do banner</label><input type="file" id="bannerFile" accept="image/*"></div>${data?.value?`<img src="${esc(data.value)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin:8px 0">`:""}<button class="primary" onclick="saveBanner()">SALVAR BANNER</button> <button class="secondary" onclick="removeBanner()">Remover banner</button></div>`}
+async function saveSetting(key,value){const {data:old}=await db.from("store_settings").select("key").eq("key",key).maybeSingle();return old?db.from("store_settings").update({value}).eq("key",key):db.from("store_settings").insert([{key,value}])}
+async function saveBanner(){const file=document.getElementById("bannerFile").files[0];if(!file)return notify("Selecione uma imagem.");try{const url=await uploadImage(file,"banners");const {error}=await saveSetting("banner_url",url);if(error)throw error;notify("Banner atualizado!");await loadPublicSettings();adminTab("banners",document.querySelector('[data-tab="banners"]'))}catch(e){notify("Erro ao salvar banner: "+e.message)}}
+async function removeBanner(){if(!confirm("Remover o banner atual?"))return;const {error}=await db.from("store_settings").delete().eq("key","banner_url");if(error)return notify("Não foi possível remover: "+error.message);document.getElementById("heroImage").innerHTML='<div class="hero-placeholder">beleza em cada detalhe</div>';adminTab("banners",document.querySelector('[data-tab="banners"]'))}
+async function notificationsAdmin(c){const {data}=await db.from("notifications").select("*").order("created_at",{ascending:false}).limit(10);c.innerHTML=`<div class="eyebrow">COMUNICAÇÃO</div><h1 class="admin-title">Notificações</h1><div class="panel"><h3>Enviar aviso às clientes</h3><form onsubmit="sendNotification(event)"><div class="field"><label>Título</label><input id="nTitle" required></div><div class="field"><label>Mensagem</label><textarea id="nMessage" required></textarea></div><button class="primary">PUBLICAR NOTIFICAÇÃO</button></form></div><div class="panel"><h3>Últimas notificações</h3>${(data||[]).map(n=>`<div class="notice"><b>${esc(n.title)}</b><br>${esc(n.message)}</div>`).join("")||'<p class="hint">Nenhuma notificação enviada.</p>'}</div>`}
+async function sendNotification(e){e.preventDefault();const {error}=await db.from("notifications").insert([{title:document.getElementById("nTitle").value.trim(),message:document.getElementById("nMessage").value.trim(),notification_date:new Date().toISOString()}]);if(error)return notify("Erro ao publicar: "+error.message);notify("Notificação publicada!");adminTab("notifications",document.querySelector('[data-tab="notifications"]'))}
+async function settingsAdmin(c){const {data}=await db.from("store_settings").select("key,value").in("key",["whatsapp"]);const wa=(data||[]).find(x=>x.key==="whatsapp")?.value||"";c.innerHTML=`<div class="eyebrow">DADOS DA LOJA</div><h1 class="admin-title">Configurações</h1><div class="panel"><h3>WhatsApp da loja</h3><p class="hint">Informe o número com DDD e código do país, apenas números ou com formatação. Exemplo: 5586999999999.</p><div class="field"><label>Número do WhatsApp</label><input id="storeWhatsapp" value="${esc(wa)}" placeholder="5586999999999"></div><button class="primary" onclick="saveWhatsapp()">SALVAR WHATSAPP</button></div>`}
+async function saveWhatsapp(){const value=document.getElementById("storeWhatsapp").value.trim();const {error}=await saveSetting("whatsapp",value);if(error)return notify("Não foi possível salvar: "+error.message);notify("WhatsApp atualizado!");loadPublicSettings()}
+loadStore();
 </script>
 </body>
 </html>
